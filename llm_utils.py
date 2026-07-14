@@ -37,14 +37,17 @@ def call_openai(prompt: str, model: str = 'gpt-4o-mini', temperature: float = 0.
     api_key = os.environ.get('OPENAI_API_KEY')
     if not api_key:
         raise RuntimeError('OPENAI_API_KEY environment variable is not set')
-    openai.api_key = api_key
-    response = openai.ChatCompletion.create(
+    # Support both OpenAI and Groq (OpenAI-compatible API)
+    # Groq uses a different base URL
+    api_base = os.environ.get('OPENAI_API_BASE', 'https://api.openai.com/v1')
+    client = openai.OpenAI(api_key=api_key, base_url=api_base)
+    response = client.chat.completions.create(
         model=model,
         messages=[{'role': 'user', 'content': prompt}],
         temperature=temperature,
         max_tokens=max_tokens,
     )
-    return response.choices[0].message['content']
+    return response.choices[0].message.content
 
 
 def call_llm(prompt: str, model: str = 'phi3', temperature: float = 0.0, max_tokens: int = 500) -> str:

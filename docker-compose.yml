@@ -1,0 +1,41 @@
+# =============================================================================
+# Permission Analyzer - Docker Compose
+# Usage on Linux:
+#   docker compose build
+#   docker compose run --rm app python tools/normalize_data.py
+#   docker compose run --rm app python tools/index_vectors.py
+#   docker compose run --rm app python run_pipeline.py --apk apks/myapp.apk
+#   docker compose run --rm app python batch_audit.py --apk-dir apks/normal_apps
+#
+# With Ollama (running on host):
+#   docker compose run --rm --network host app python run_pipeline.py --apk apks/myapp.apk
+# =============================================================================
+
+services:
+  app:
+    build: .
+    image: permission-analyzer:latest
+    container_name: permission-analyzer
+    working_dir: /app
+    # Mount volumes so data persists outside the container
+    volumes:
+      # APK files to audit (place your .apk files here)
+      - ./apks:/app/apks
+      # Decoded APK output (temporary, can be recreated)
+      - ./apk_decoded:/app/apk_decoded
+      # Normalized data files (permission_db, apps_dataset)
+      - ./data:/app/data
+      # ChromaDB vector store (persists between runs)
+      - ./db:/app/db
+      # Audit reports output
+      - ./audit_reports:/app/audit_reports
+    environment:
+      # apktool is installed in the image at /usr/local/bin/apktool
+      - APKTOOL_PATH=apktool
+      # Optional: Ollama connection (use --network host for this)
+      # - OLLAMA_HOST=http://host.docker.internal:11434
+      # - OLLAMA_MODEL=phi3
+      # Optional: OpenAI
+      # - OPENAI_API_KEY=sk-xxxxxxxxxxxx
+    # Default command (can be overridden)
+    command: ["python", "run_pipeline.py", "--help"]

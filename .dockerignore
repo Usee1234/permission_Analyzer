@@ -1,0 +1,57 @@
+# =============================================================================
+# .dockerignore — files/folders to exclude from Docker build context
+# =============================================================================
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Virtual environments (host-only)
+venv/
+.venv/
+env/
+.env/
+
+# Generated / temp directories
+apk_decoded/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+*.tmp
+out/
+logs/
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+*.egg
+wheels/
+
+# Large data files that will be mounted as volumes instead
+# (These are mounted via docker-compose volumes, not copied into the image)
+# data/
+# db/
+# apks/
+# audit_reports/

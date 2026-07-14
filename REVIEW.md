@@ -8,7 +8,7 @@ LLM (phi3) returns garbled output with unrelated medical text mixed into the JSO
 ### 1. **`parse_json_response` in `llm_utils.py`** - Fragile JSON parsing
 The function uses `json.loads()` which fails on malformed output. When the model outputs valid JSON followed by garbage, or truncates JSON mid-field, the entire parse fails. It should use `json.JSONDecoder.raw_decode()` to extract the first valid JSON object.
 
-### 2. **`max_tokens=500` may be too low** 
+### 2. **`max_tokens=1024` may be too low** 
 The phi3 model may need more tokens to complete the JSON response properly before trailing off into hallucinations.
 
 ### 3. **Prompt engineering weakness** 

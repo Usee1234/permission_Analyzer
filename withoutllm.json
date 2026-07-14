@@ -1,0 +1,43 @@
+{
+  "app_name": "InsecureBankv2",
+  "apk_path": "C:\\Users\\mathu\\permission_analyzer\\apks\\vulnerable_apps\\InsecureBankv2.apk",
+  "actual_permissions": [
+    "ACCESS_COARSE_LOCATION",
+    "ACCESS_NETWORK_STATE",
+    "GET_ACCOUNTS",
+    "INTERNET",
+    "READ_CONTACTS",
+    "READ_PROFILE",
+    "SEND_SMS",
+    "USE_CREDENTIALS",
+    "WRITE_EXTERNAL_STORAGE"
+  ],
+  "expected_permissions": [
+    "ACCESS_COARSE_LOCATION",
+    "GET_ACCOUNTS",
+    "INTERNET",
+    "READ_CONTACTS"
+  ],
+  "unexpected_permissions": [
+    "ACCESS_NETWORK_STATE",
+    "READ_PROFILE",
+    "SEND_SMS",
+    "USE_CREDENTIALS",
+    "WRITE_EXTERNAL_STORAGE"
+  ],
+  "missing_permissions": [],
+  "flag_excessive_permissions": true,
+  "llm_verdict": null,
+  "llm_flagged": null,
+  "final_flagged": true,
+  "llm_opinion": null,
+  "llm_response": {
+    "expected_permissions": [
+      "INTERNET",
+      "GET_ACCOUNTS",
+      "READ_CONTACTS",
+      "ACCESS_COARSE_LOCATION"
+    ],
+    "confidence": 0.0
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "app_name": "InsecureBankv2",
+  "apk_path": "C:\\Users\\mathu\\permission_analyzer\\apks\\vulnerable_apps\\InsecureBankv2.apk",
+  "actual_permissions": [
+    "ACCESS_COARSE_LOCATION",
+    "ACCESS_NETWORK_STATE",
+    "GET_ACCOUNTS",
+    "INTERNET",
+    "READ_CONTACTS",
+    "READ_PROFILE",
+    "SEND_SMS",
+    "USE_CREDENTIALS",
+    "WRITE_EXTERNAL_STORAGE"
+  ],
+  "rag_expected_permissions": [
+    "ACCESS_COARSE_LOCATION",
+    "ACCESS_NETWORK_STATE",
+    "GET_ACCOUNTS",
+    "INTERNET",
+    "READ_CONTACTS",
+    "WRITE_EXTERNAL_STORAGE"
+  ],
+  "rag_expected_permissions_source": "llm",
+  "rag_unexpected_permissions": [
+    "READ_PROFILE",
+    "SEND_SMS",
+    "USE_CREDENTIALS"
+  ],
+  "rag_missing_permissions": [],
+  "rag_permission_verdicts": {
+    "ACCESS_COARSE_LOCATION": "expected",
+    "ACCESS_NETWORK_STATE": "expected",
+    "GET_ACCOUNTS": "expected",
+    "INTERNET": "expected",
+    "READ_CONTACTS": "expected",
+    "READ_PROFILE": "unexpected",
+    "SEND_SMS": "unexpected",
+    "USE_CREDENTIALS": "unexpected",
+    "WRITE_EXTERNAL_STORAGE": "expected"
+  },
+  "rag_flagged": true,
+  "rag_reason": "Unexpected permissions were found in the actual APK permission set.",
+  "expected_permissions_raw_llm": [
+    "ACCESS_COARSE_LOCATION",
+    "ACCESS_NETWORK_STATE",
+    "GET_ACCOUNTS",
+    "INTERNET",
+    "READ_CONTACTS",
+    "WRITE_EXTERNAL_STORAGE"
+  ],
+  "unexpected_permissions": [
+    "READ_PROFILE",
+    "SEND_SMS",
+    "USE_CREDENTIALS"
+  ],
+  "missing_permissions": [],
+  "llm_permission_verdicts": {
+    "INTERNET": "unexpected",
+    "WRITE_EXTERNAL_STORAGE": "unexpected",
+    "GET_ACCOUNTS": "expected",
+    "READ_CONTACTS": "expected"
+  },
+  "reasoning": {
+    "READ_PROFILE": "Permission READ_PROFILE is requested but missing from expected definitions.",
+    "SEND_SMS": "Permission SEND_SMS is requested but missing from expected definitions.",
+    "USE_CREDENTIALS": "Permission USE_CREDENTIALS is requested but missing from expected definitions."
+  },
+  "flag_excessive_permissions": true,
+  "rag_only_flagged": true,
+  "llm_verdict": "suspicious",
+  "llm_flagged": true,
+  "final_flagged": true,
+  "llm_confidence": 0.95,
+  "llm_opinion": "The requested permissions of the target APK 'InsecureBankv2', particularly WRITE_EXTERNAL_STORAGE and SEND_SMS, are unusual in a financial app context. These raise significant security concerns due to their potential misuse for malicious activities.",
+  "llm_response": {
+    "verdict": "suspicious",
+    "flagged": true,
+    "confidence": 0.95,
+    "expected_permissions": [
+      "ACCESS_NETWORK_STATE",
+      "GET_ACCOUNTS",
+      "INTERNET",
+      "READ_CONTACTS",
+      "WRITE_EXTERNAL_STORAGE"
+    ],
+    "permission_verdicts": {
+      "INTERNET": "unexpected",
+      "WRITE_EXTERNAL_STORAGE": "unexpected",
+      "GET_ACCOUNTS": "expected",
+      "READ_CONTACTS": "expected"
+    },
+    "reasoning": {
+      "INTERNET": "While the internet permission is common for apps requiring network access, its presence alongside sensitive permissions like WRITE_EXTERNAL_STORAGE and SEND_SMS in a banking app raises concerns about potential misuse.",
+      "WRITE_EXTERNAL_STORAGE": "This permission allows the application to write data to external storage. Given that financial apps typically do not require writing sensitive information externally, this is unexpected for an InsecureBankv2 and flags a security risk.",
+      "GET_ACCOUNTS": "Expected as it's necessary for accessing user accounts within banking applications."
+    },
+    "opinion": "The requested permissions of the target APK 'InsecureBankv2', particularly WRITE_EXTERNAL_STORAGE and SEND_SMS, are unusual in a financial app context. These raise significant security concerns due to their potential misuse for malicious activities.",
+    "expected_permissions_source": "llm",
+    "profile_permissions": [
+      "INTERNET",
+      "GET_ACCOUNTS",
+      "READ_CONTACTS",
+      "ACCESS_COARSE_LOCATION"
+    ],
+    "app_example_permissions": [
+      "ADD OR REMOVE ACCOUNTS",
+      "FIND ACCOUNTS ON THE DEVICE",
+      "RECORD AUDIO",
+      "VIEW WI-FI CONNECTIONS",
+      "GOOGLE PLAY LICENSE CHECK",
+      "CONTROL VIBRATION",
+      "FULL NETWORK ACCESS",
+      "PREVENT DEVICE FROM SLEEPING",
+      "RUN AT STARTUP",
+      "VIEW NETWORK CONNECTIONS",
+      "READ YOUR CONTACTS",
+      "APPROXIMATE LOCATION (NETWORK-BASED)",
+      "PRECISE LOCATION (GPS AND NETWORK-BASED)",
+      "READ PHONE STATUS AND IDENTITY",
+      "MODIFY OR DELETE THE CONTENTS OF YOUR USB STORAGE",
+      "READ THE CONTENTS OF YOUR USB STORAGE",
+      "TAKE PICTURES AND VIDEOS",
+      "ACCESS BLUETOOTH SETTINGS",
+      "CHANGE NETWORK CONNECTIVITY",
+      "CONTROL NEAR FIELD COMMUNICATION",
+      "PAIR WITH BLUETOOTH DEVICES",
+      "SEND DOWNLOAD NOTIFICATIONS.",
+      "RECEIVE DATA FROM INTERNET",
+      "CREATE ACCOUNTS AND SET PASSWORDS",
+      "DRAW OVER OTHER APPS",
+      "READ GOOGLE SERVICE CONFIGURATION",
+      "USE ACCOUNTS ON THE DEVICE"
+    ],
+    "permission_hits": [
+      "CRYPT_KEEPER",
+      "WRITE_SECURE_SETTINGS",
+      "COPY_PROTECTED_DATA",
+      "VERIFY_ATTESTATION",
+      "WRITE_VERIFICATION_STATE_E2EE_CONTACT_KEYS"
+    ]
+  }
+}

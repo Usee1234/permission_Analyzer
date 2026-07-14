@@ -7,28 +7,92 @@
     "SCHEDULE_EXACT_ALARM"
   ],
   "expected_permissions": [
-    "FLASHLIGHT"
-  ],
-  "unexpected_permissions": [
     "CAMERA",
+    "FLASHLIGHT",
     "USE_EXACT_ALARM"
   ],
+  "expected_permissions_raw_llm": [
+    "ACCESS_COARSE_LOCATION",
+    "ACCESS_FINE_LOCATION",
+    "ACCESS_NETWORK_STATE",
+    "ACCESS_WIFI_STATE",
+    "CAMERA",
+    "CHANGE_NETWORK_STATE",
+    "FLASHLIGHT",
+    "GOOGLE PLAY LICENSE CHECK",
+    "INTERNET",
+    "READ_EXTERNAL_STORAGE",
+    "READ_PHONE_STATE",
+    "RECEIVE_BOOT_COMPLETED",
+    "RECORD_AUDIO",
+    "SYSTEM_ALERT_WINDOW",
+    "USE_EXACT_ALARM",
+    "VIBRATE",
+    "WAKE_LOCK",
+    "WRITE_EXTERNAL_STORAGE"
+  ],
+  "unexpected_permissions": [],
   "missing_permissions": [],
-  "flag_excessive_permissions": true,
-  "llm_verdict": "not_vulnerable",
-  "llm_flagged": false,
+  "reasoning": {},
+  "flag_excessive_permissions": false,
+  "llm_verdict": "suspicious",
+  "llm_flagged": true,
   "final_flagged": false,
-  "llm_opinion": "In my opinion, this app is safe as it only requests permissions necessary for its functionality and does not appear to misuse them.",
+  "llm_opinion": "The requested USE_EXACT_ALARM permission seems out of place and unnecessary for the functionality expected from a simple mobile tools flashlight application, which raises suspicion about its intentions or potential misuse. This high confidence level is due to this unusual request in relation to app type.",
   "llm_response": {
-    "expected_permissions": [
-      "FLASHLIGHT"
-    ],
-    "reasoning": {
-      "FLASHLIGHT": "The APK name and permissions suggest that the application functions as a flashlight utility, which requires access to the device's camera hardware interface for controlling the LED light."
-    },
+    "verdict": "suspicious",
+    "flagged": true,
     "confidence": 0.95,
-    "verdict": "not_vulnerable",
-    "flagged": false,
-    "opinion": "In my opinion, this app is safe as it only requests permissions necessary for its functionality and does not appear to misuse them."
-  }
+    "reasoning": {
+      "SUSPICIOUS_PERM": [
+        "USE_EXACT_ALARM: This permission is unusual for a flashlight utility app as it does not require access to alarm capabilities."
+      ]
+    },
+    "opinion": "The requested USE_EXACT_ALARM permission seems out of place and unnecessary for the functionality expected from a simple mobile tools flashlight application, which raises suspicion about its intentions or potential misuse. This high confidence level is due to this unusual request in relation to app type.",
+    "detected_category": "Tools",
+    "category_anomalies": {
+      "category": "Tools",
+      "anomalies": [
+        "FLASHLIGHT",
+        "USE_EXACT_ALARM"
+      ],
+      "rare_permissions": [
+        [
+          "FLASHLIGHT",
+          "2% of apps"
+        ],
+        [
+          "USE_EXACT_ALARM",
+          "0% of apps"
+        ]
+      ],
+      "anomaly_score": 0.67,
+      "category_app_count": 41,
+      "threshold": 0.05,
+      "reasoning": "2 of 3 permissions are rare in 'Tools' category. Anomaly score: 0.67."
+    },
+    "expected_permissions_source": "llm"
+  },
+  "category_info": {
+    "category": "Tools",
+    "anomalies": [
+      "FLASHLIGHT",
+      "USE_EXACT_ALARM"
+    ],
+    "rare_permissions": [
+      [
+        "FLASHLIGHT",
+        "2% of apps"
+      ],
+      [
+        "USE_EXACT_ALARM",
+        "0% of apps"
+      ]
+    ],
+    "anomaly_score": 0.67,
+    "category_app_count": 41,
+    "threshold": 0.05,
+    "reasoning": "2 of 3 permissions are rare in 'Tools' category. Anomaly score: 0.67."
+  },
+  "detected_category": "Tools"
 }
